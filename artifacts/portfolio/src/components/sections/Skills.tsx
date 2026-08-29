@@ -92,17 +92,17 @@ const conceptsStack: { name: string; icon: React.ComponentType<React.SVGProps<SV
 const containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.1 } },
-};
+} as const;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
-};
+} as const;
 
 const badgeVariants = {
   hidden: { opacity: 0, scale: 0.85 },
   visible: { opacity: 1, scale: 1, transition: { duration: 0.35, ease: "easeOut" } },
-};
+} as const;
 
 const groups = [
   { label: "Frontend", stack: frontendStack },

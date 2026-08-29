@@ -2,17 +2,16 @@ import { motion } from "framer-motion";
 import { MapPin, Calendar, Briefcase, Code2 } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { PORTFOLIO_DATA } from "@/lib/data";
-import photo from '../../../public/photo.png';
 
 const containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.12 } },
-};
+} as const;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
+} as const;
 
 const stats = [
   { icon: MapPin, label: "Location", value: "Palakkad, Kerala" },
@@ -43,7 +42,7 @@ export default function About() {
               <div className="relative z-10 w-full h-full rounded-full bg-gradient-to-br from-primary/20 to-secondary border border-primary/20 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-transparent to-blue-600/20 z-10 pointer-events-none" />
                 <img 
-                  src={photo} 
+                  src="/photo.png" 
                   alt="Ajith NP Profile" 
                   className="w-full h-full object-cover scale-105 transition-transform duration-500 hover:scale-110" 
                 />

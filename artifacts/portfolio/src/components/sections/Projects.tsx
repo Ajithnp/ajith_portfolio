@@ -8,17 +8,17 @@ import { PORTFOLIO_DATA } from "@/lib/data";
 const containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.13 } },
-};
+} as const;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
+} as const;
 
 const cardVariants = {
   hidden: { opacity: 0, y: 40 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
+} as const;
 
 export default function Projects() {
   const { ref, isInView } = useScrollAnimation();

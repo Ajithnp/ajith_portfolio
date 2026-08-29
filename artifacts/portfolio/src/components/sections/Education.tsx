@@ -5,17 +5,17 @@ import { PORTFOLIO_DATA } from "@/lib/data";
 const containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.15 } },
-};
+} as const;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
+} as const;
 
 const slideLeft = (isEven: boolean) => ({
   hidden: { opacity: 0, x: isEven ? 40 : -40 },
   visible: { opacity: 1, x: 0, transition: { duration: 0.65, ease: "easeOut" } },
-});
+} as const);
 
 export default function Education() {
   const { ref, isInView } = useScrollAnimation();
