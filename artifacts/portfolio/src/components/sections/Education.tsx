@@ -17,7 +17,7 @@ const slideLeft = (isEven: boolean) => ({
   visible: { opacity: 1, x: 0, transition: { duration: 0.65, ease: "easeOut" } },
 });
 
-export default function Experience() {
+export default function Education() {
   const { ref, isInView } = useScrollAnimation();
 
   return (
@@ -32,10 +32,10 @@ export default function Experience() {
           {/* Header */}
           <motion.div variants={fadeUp} className="text-center mb-16">
             <p className="text-sm font-medium text-primary uppercase tracking-widest mb-3">
-              Career path
+              Academic Journey
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-display">
-              Work Experience
+              Education
             </h2>
           </motion.div>
 

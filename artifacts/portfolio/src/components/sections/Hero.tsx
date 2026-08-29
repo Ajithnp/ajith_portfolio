@@ -1,10 +1,10 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion , type Variants} from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PORTFOLIO_DATA } from "@/lib/data";
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -27,7 +27,7 @@ export default function Hero() {
       className="relative min-h-[100dvh] flex items-center justify-center pt-20 overflow-hidden"
       data-testid="section-hero"
     >
-      {/* Background glow effects */}
+     
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-1/2 left-1/4 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
 
@@ -71,9 +71,9 @@ export default function Hero() {
               </a>
             </Button>
             <Button size="lg" variant="outline" className="rounded-full px-8 h-14 text-base" asChild>
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+              <a href="/Ajith_Resume.pdf" download="Ajith_NP_Resume.pdf" target="_blank" rel="noopener noreferrer">
                 <Download className="mr-2 h-4 w-4" />
-                Download CV
+                Download Resume
               </a>
             </Button>
           </motion.div>

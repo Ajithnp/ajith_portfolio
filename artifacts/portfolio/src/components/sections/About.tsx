@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { MapPin, Calendar, Briefcase, Code2 } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { PORTFOLIO_DATA } from "@/lib/data";
+import photo from '../../../public/photo.png';
 
 const containerVariants = {
   hidden: {},
@@ -14,10 +15,10 @@ const fadeUp = {
 };
 
 const stats = [
-  { icon: MapPin, label: "Location", value: "San Francisco, CA" },
-  { icon: Calendar, label: "Experience", value: "7+ Years" },
-  { icon: Briefcase, label: "Status", value: "Open to Work" },
-  { icon: Code2, label: "Projects", value: "40+ Shipped" },
+  { icon: MapPin, label: "Location", value: "Palakkad, Kerala" },
+  { icon: Calendar, label: "Experience", value: "2 Years" },
+  { icon: Briefcase, label: "Status", value: "Open to new contributions" },
+  { icon: Code2, label: "Projects", value: "7+ Built" },
 ];
 
 export default function About() {
@@ -33,19 +34,21 @@ export default function About() {
           animate={isInView ? "visible" : "hidden"}
           className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center"
         >
-          {/* Left — profile visual */}
+        
           <motion.div variants={fadeUp} className="relative flex justify-center lg:justify-start">
             <div className="relative w-72 h-72 md:w-80 md:h-80">
-              {/* Glow ring */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl scale-110" />
-              {/* Avatar placeholder */}
-              <div className="relative z-10 w-full h-full rounded-2xl bg-gradient-to-br from-primary/20 to-secondary flex items-center justify-center border border-primary/20 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-transparent to-blue-600/20" />
-                <span className="relative text-8xl font-bold font-display text-primary/50 select-none">
-                  AM
-                </span>
+            
+              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl scale-110" />
+             
+              <div className="relative z-10 w-full h-full rounded-full bg-gradient-to-br from-primary/20 to-secondary border border-primary/20 overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-transparent to-blue-600/20 z-10 pointer-events-none" />
+                <img 
+                  src={photo} 
+                  alt="Ajith NP Profile" 
+                  className="w-full h-full object-cover scale-105 transition-transform duration-500 hover:scale-110" 
+                />
               </div>
-              {/* Floating badge */}
+              
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -70,7 +73,7 @@ export default function About() {
               </p>
             </motion.div>
 
-            {/* Stats grid */}
+           
             <motion.div
               variants={fadeUp}
               className="grid grid-cols-2 gap-4"

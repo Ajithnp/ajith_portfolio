@@ -82,31 +82,70 @@ export default function Projects() {
                 </div>
 
                 {/* Links */}
-                <div className="flex items-center gap-3 border-t border-border/50 pt-5">
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="gap-2 text-muted-foreground hover:text-foreground px-0"
-                    asChild
-                    data-testid={`link-github-project-${index}`}
-                  >
-                    <a href={project.github} target="_blank" rel="noopener noreferrer">
-                      <Github className="w-4 h-4" />
-                      Code
-                    </a>
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="gap-2 text-muted-foreground hover:text-primary px-0"
-                    asChild
-                    data-testid={`link-live-project-${index}`}
-                  >
-                    <a href={project.live} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="w-4 h-4" />
-                      Live Demo
-                    </a>
-                  </Button>
+                <div className="flex flex-wrap items-center gap-3 border-t border-border/50 pt-5">
+                  {/* Single repo */}
+                  {'github' in project && project.github && project.github !== "#" && (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="gap-2 text-muted-foreground hover:text-foreground px-0"
+                      asChild
+                      data-testid={`link-github-project-${index}`}
+                    >
+                      <a href={(project as { github: string }).github} target="_blank" rel="noopener noreferrer">
+                        <Github className="w-4 h-4" />
+                        Code
+                      </a>
+                    </Button>
+                  )}
+
+                  {/* Split repos — Frontend */}
+                  {'github_frontend' in project && (project as { github_frontend: string }).github_frontend && (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="gap-2 text-muted-foreground hover:text-foreground px-0"
+                      asChild
+                      data-testid={`link-github-frontend-project-${index}`}
+                    >
+                      <a href={(project as { github_frontend: string }).github_frontend} target="_blank" rel="noopener noreferrer">
+                        <Github className="w-4 h-4" />
+                        Frontend
+                      </a>
+                    </Button>
+                  )}
+
+                  {/* Split repos — Backend */}
+                  {'github_backend' in project && (project as { github_backend: string }).github_backend && (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="gap-2 text-muted-foreground hover:text-foreground px-0"
+                      asChild
+                      data-testid={`link-github-backend-project-${index}`}
+                    >
+                      <a href={(project as { github_backend: string }).github_backend} target="_blank" rel="noopener noreferrer">
+                        <Github className="w-4 h-4" />
+                        Backend
+                      </a>
+                    </Button>
+                  )}
+
+                  {/* Live Demo */}
+                  {project.live && project.live !== "#" && (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="gap-2 text-muted-foreground hover:text-primary px-0"
+                      asChild
+                      data-testid={`link-live-project-${index}`}
+                    >
+                      <a href={project.live} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="w-4 h-4" />
+                        Live Demo
+                      </a>
+                    </Button>
+                  )}
                 </div>
               </motion.div>
             ))}

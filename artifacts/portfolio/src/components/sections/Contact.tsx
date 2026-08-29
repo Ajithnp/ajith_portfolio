@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { Send, Github, Linkedin, Twitter, Mail, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -29,12 +29,42 @@ export default function Contact() {
   const { ref, isInView } = useScrollAnimation();
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
-    setFormState({ name: "", email: "", message: "" });
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
+          name: formState.name,
+          email: formState.email,
+          message: formState.message,
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setSubmitted(true);
+        setFormState({ name: "", email: "", message: "" });
+        setTimeout(() => setSubmitted(false), 4000);
+      } else {
+        console.error("Form submission failed", result);
+        alert("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error submitting form", error);
+      alert("Something went wrong. Please check your connection.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -145,19 +175,19 @@ export default function Contact() {
                   />
                 </div>
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full rounded-xl gap-2 h-12 text-base"
-                  data-testid="button-submit"
-                >
+                <Button type="submit" size="lg" className="w-full h-12" disabled={isSubmitting}>
                   {submitted ? (
-                    "Message sent!"
+                    <span className="flex items-center gap-2">
+                      <CheckCircle2 className="w-5 h-5" />
+                      Message Sent!
+                    </span>
+                  ) : isSubmitting ? (
+                    "Sending..."
                   ) : (
-                    <>
+                    <span className="flex items-center gap-2">
                       Send Message
-                      <Send className="w-4 h-4" />
-                    </>
+                      <Send className="w-4 h-4 ml-1" />
+                    </span>
                   )}
                 </Button>
 

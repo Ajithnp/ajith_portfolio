@@ -8,7 +8,7 @@ const navLinks = [
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
-  { name: "Experience", href: "#experience" },
+  { name: "Education", href: "#experience" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -34,7 +34,7 @@ export default function Navbar() {
     setIsMobileMenuOpen(false);
     const element = document.querySelector(href);
     if (element) {
-      const offset = 80; // Navbar height
+      const offset = 80; 
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
       const elementPosition = elementRect - bodyRect;
@@ -67,7 +67,7 @@ export default function Navbar() {
           className="text-xl font-bold font-display tracking-tight hover:text-primary transition-colors"
           data-testid="link-home"
         >
-          A.M.
+          A.NP
         </a>
 
         {/* Desktop Nav */}
